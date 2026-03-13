@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: fitness-tracker-api
+    env: node
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    # Environment variables will be set in the Render dashboard 

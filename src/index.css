@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Force light mode - disable dark mode for all users */
+:root {
+  color-scheme: light only;
+}
+
+html {
+  color-scheme: light;
+  background-color: #ffffff;
+}
+
+/* Override any dark mode media queries */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light only;
+  }
+
+  html,
+  body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+}
+
+/* 🚀 OPTIMIZATION: GPU-accelerated animations and performance improvements */
+@layer utilities {
+
+  /* Optimize animations for GPU acceleration */
+  .animate-spin {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  /* Optimize image loading */
+  img {
+    content-visibility: auto;
+  }
+
+  /* Optimize scrolling performance */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Optimize modal and overlay performance */
+  .modal-overlay {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transform: translateZ(0);
+  }
+
+  /* Optimize button interactions */
+  .btn-optimized {
+    transform: translateZ(0);
+    will-change: transform;
+    transition: transform 0.15s ease-in-out;
+  }
+
+  .btn-optimized:hover {
+    transform: translateZ(0) scale(1.02);
+  }
+
+  /* Optimize large content areas */
+  .content-optimized {
+    contain: layout style paint;
+  }
+
+  /* Hide scrollbar while allowing scroll */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari and Opera */
+  }
+}
+
+/* 3D Wobble animation for Coach OS logo */
+@keyframes wobble3d {
+
+  0%,
+  100% {
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+  }
+
+  25% {
+    transform: perspective(1000px) rotateY(15deg) rotateX(5deg);
+  }
+
+  50% {
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+  }
+
+  75% {
+    transform: perspective(1000px) rotateY(-15deg) rotateX(-5deg);
+  }
+}
+/* WHITE LABEL OVERRIDES */
+@layer base {
+  :root {
+    --primary: #f45d25;
+    --primary-foreground: #ffffff;
+    --secondary: #ffc41a;
+  }
+}
+.bg-blue-500 { background-color: #f45d25 !important; }
+.bg-blue-600 { background-color: #f45d25 !important; }
+.bg-indigo-600 { background-color: #ffc41a !important; }
+.to-blue-600 { --tw-gradient-to: #f45d25 !important; }
+.from-blue-500 { --tw-gradient-from: #f45d25 !important; }
+.from-blue-700 { --tw-gradient-from: #ffc41a !important; }
+.to-indigo-800 { --tw-gradient-to: #ffc41a !important; }
+.text-blue-500 { color: #f45d25 !important; }
+.text-blue-600 { color: #f45d25 !important; }
+.text-blue-700 { color: #f45d25 !important; }
+.text-indigo-600 { color: #ffc41a !important; }
